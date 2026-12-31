@@ -2,9 +2,16 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BKKayu1kE7VGMyphx8hHLCZIxknR5h4pQKhC/Sm0eqg='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LKk4LCLzspW9UOvm2uRMipDOGpuux9kTQG7iMqVSIvI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Rechner und Guides für Forge Master. Kostenlos, auf Deutsch, ohne Login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://schwarzeaura.github.io/NoxForge/">
+<meta property="og:image" content="https://schwarzeaura.github.io/NoxForge/bilder/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4A1FB0">
 <link rel="apple-touch-icon" href="bilder/app-icon.png">
 <meta property="og:title" content="NoxForge">
 <meta property="og:description" content="Rechner und Guides für Forge Master. Kostenlos, auf Deutsch, ohne Login.">
@@ -90,6 +97,9 @@ article section+section{margin-top:40px}article section{outline:0;scroll-margin-
 .hint{max-width:70ch;margin-bottom:18px}
 #sum{font-size:21px;font-weight:700;margin-top:20px}
 footer{background:#2C1470;color:var(--lila);font-size:14px;display:grid;gap:10px;padding-block:32px}footer p{max-width:76ch}footer a,footer b{color:#fff}
+#oW{grid-column:1/-1;margin-top:8px;padding:12px 14px;border-radius:var(--r);background:#4C2AA3;color:#fff}#oW b{color:var(--moon)}
+#oS{grid-column:1/-1;margin-top:18px}#share{width:100%;min-height:48px;border:0;border-radius:var(--r);background:#fff;color:var(--acc2);font-weight:700}#share:hover{background:var(--lila)}#link{width:100%;margin-top:10px}
+#shared:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:20px;padding:16px 20px;border-radius:14px;background:var(--moon);color:var(--ink)}#shared p{flex:1 1 260px}#mine{min-height:44px;padding:0 18px;border:0;border-radius:var(--r);background:var(--ink);color:#fff;font-weight:600}
 #mini{display:none}
 @media(max-width:1060px){body[data-view=start] #head h1{font-size:68px}body[data-view=start] #shield{width:340px;right:-40px;top:120px}#nox{grid-template-columns:auto minmax(0,1fr)}#nox div:last-child{grid-column:1/-1}}
 @media(max-width:760px){
@@ -123,6 +133,7 @@ footer{background:#2C1470;color:var(--lila);font-size:14px;display:grid;gap:10px
   <div id="nox" class="nox"><svg viewBox="8 0 112 129" aria-hidden="true"><path fill="#2A1270" d="M64 6 14 24C14 74 32 104 64 123z"/><path fill="#1D0B55" d="M64 6l50 18C114 74 96 104 64 123z"/><path d="M64 6l50 18C114 74 96 104 64 123 32 104 14 74 14 24z" fill="none" stroke="#C9B6FF" stroke-width="8" stroke-linejoin="round"/><path fill="#F1EAFF" d="M60.63 30.03A32 32 0 1 0 92.73 70.89A26 26 0 1 1 60.63 30.03z"/><path d="M88 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD66B"/></svg><div><h2>NoxForge gehört zu Nox</h2><p>Fragen, Fehler gefunden oder einen Guide beizusteuern? Komm auf den Discord.</p></div><div><a href="https://discord.gg/NAW4Fpk9Hy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Nox auf Discord</a><a href="https://github.com/SchwarzeAura" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div></div>
 </section>
 <section class="view" id="v-rechner" hidden>
+  <div id="shared" hidden><p><b>Das ist eine geteilte Rechnung.</b> Du kannst hier alles ausprobieren. Deine eigenen Werte bleiben unverändert.</p><button type="button" id="mine">Zu meinen Werten</button></div>
   <div id="tabs" role="group" aria-label="Säule"></div>
   <div id="calc">
     <div id="in" class="nox">
@@ -143,7 +154,7 @@ footer{background:#2C1470;color:var(--lila);font-size:14px;display:grid;gap:10px
     <button type="button" id="reset">Diese Säule zurücksetzen</button>
     </div>
     <div class="side">
-      <div id="out" class="nox" aria-live="polite"><div><p id="oT"></p><p id="oN"></p><p id="oU"></p></div><div id="oM"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#573AB0"/><path id="mP" fill="#FFE7A3"/></svg><p id="oP"></p></div><dl id="oD"></dl></div>
+      <div id="out" class="nox" aria-live="polite"><div><p id="oT"></p><p id="oN"></p><p id="oU"></p></div><div id="oM"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#573AB0"/><path id="mP" fill="#FFE7A3"/></svg><p id="oP"></p></div><dl id="oD"></dl><p id="oW" hidden></p><div id="oS"><button type="button" id="share">Meine Rechnung teilen</button><input id="link" readonly hidden aria-label="Link zu deiner Rechnung"></div></div>
       <div id="odds" class="nox"><h2 id="chT"></h2><p id="chP"></p><div id="chB"></div></div>
     </div>
   </div>
@@ -259,7 +270,13 @@ const merge=o=>{if(o)for(const k in P){const q=o[k];if(q&&q.g&&!q.ga){q.ga=Math.
 const clean=()=>{const n=(v,d,a,b)=>Number.isInteger(v)?Math.min(b,Math.max(a,v)):d,t=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,20):'';
   for(const k in P){const s=S[k],f=fresh(k);S[k]={a:n(s.a,f.a,0,3),ga:n(s.ga,f.ga,0,3),l:n(s.l,f.l,1,P[k].max),gl:n(s.gl,f.gl,1,P[k].max),pr:t(s.pr),have:t(s.have),disc:t(s.disc),bon:t(s.bon)}}
   for(const[k]of STAT)S.st[k]=t(S.st[k]);for(const[k]of CHK)S.ck[k]=S.ck[k]===true};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// Geteilte Rechnung: own haelt solange die eigenen Werte fest, gespeichert wird dann nichts
+let own=null,loaded=false;
+const SITE='https://schwarzeaura.github.io/NoxForge/',SHARE=/^(forge|skills|pets|mounts)-([0-3])-(\d{1,3})-([0-3])-(\d{1,3})-(\d{0,15})-(\d{0,15})-(\d{0,2}(?:\.\d{1,2})?)-(\d{0,2}(?:\.\d{1,2})?)$/;
+const shareId=()=>{const s=S[S.tab],p=P[S.tab],z=v=>v||'',d=v=>z(+v.toFixed(2));return[S.tab,s.a,s.l,s.ga,s.gl,z(num(s.pr)),z(num(s.have)),d(pct(s.disc,p.disc)),d(pct(s.bon,p.bon))].join('-')};
+function openShared(id){const m=SHARE.exec(id||'');if(!m)return false;const[,k,a,l,ga,gl,pr,have,disc,bon]=m;own=own||S;S={...own,tab:k,[k]:{a:+a,l:+l,ga:+ga,gl:+gl,pr,have:have&&nf(+have),disc,bon}};clean();return true}
+function leave(){if(own){S=own;own=null;draw(true)}$('shared').hidden=true}
+const save=()=>{if(own)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const top=(s,a=s.a)=>a===3?P[S.tab].max:P[S.tab].cap;
 
 // Mond im Ergebnis: Phase = gesparter Anteil
@@ -296,6 +313,10 @@ function draw(fields){
   if(f)rows.push(['Upgrade-Timer zusammen',r.time?dur(r.time):'keine']);
   if(have)rows.push(['Dein Vorrat reicht bis',pos(...reach(p,s.a,s.l,pr,have,di,bo))]);
   $('oD').innerHTML=rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  // Ersparnis bis zur naechsten Tech-Stufe, laut Guide mindestens T3
+  const lv=Math.min(p.disc?di/5:9,p.bon&&!f?bo/10:9),t=[3,4,5,6].find(x=>x>lv&&x*5<=(p.disc||30)&&(f||!p.bon||x*10<=p.bon)),sp=t&&!back?r.cost-plan(p,s.a,s.l,pr,s.ga,s.gl,p.disc?Math.max(di,t*5):0,p.bon&&!f?Math.max(bo,t*10):bo).cost:0;
+  $('oW').hidden=!(sp>0);if(sp>0)$('oW').innerHTML=`<b>Lohnt sich Warten?</b> Mit voller Tech bis T${t} sparst du ${nf(sp)} ${p.cur}.`;
+  $('link').hidden=true;$('share').textContent='Meine Rechnung teilen';
   $('chT').textContent=f?'Chancen beim Schmieden':'Chancen beim Beschwören';
   $('chP').textContent=f?`Je Zeitalter, jetzt bei Level ${s.l} und am Ziel bei Level ${s.gl}.`:`Je Seltenheit, jetzt bei Level ${s.l} und am Ziel bei Level ${s.gl}. Rechts: so viele ${p.item} bekommst du auf dem Weg im Schnitt.`;
   const pc=v=>v?v.toLocaleString('de-DE',{maximumFractionDigits:v<1?3:1})+' %':'–',am=v=>v>=100?nf(v):v?v.toLocaleString('de-DE',{maximumFractionDigits:v<1?2:1}):'–';
@@ -315,7 +336,7 @@ $('stats').innerHTML=STAT.map(([k,n,z,t=z])=>`<div class="r" id="r-${k}"><label 
 for(const k of['disc','bon'])$(k+'T').innerHTML=[1,2,3,4,5,6].map(i=>`<button type="button" data-v="${i}">T${i}</button>`).join('');
 const go=f=>{draw(f);save()};
 const pick=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){fn(b.dataset.v);go(true)}});
-pick('tabs',v=>S.tab=v);
+pick('tabs',v=>{if(own){leave();try{history.replaceState(null,'','#rechner')}catch{}}S.tab=v});
 pick('aL',v=>{S.tab=v;go2('rechner')});
 pick('asc',v=>{const s=S[S.tab];s.a=+v;if(s.ga<=s.a){s.ga=Math.min(3,s.a+1);s.gl=s.a===3?P[S.tab].max:BACK[S.tab]}});
 pick('goal',v=>S[S.tab].ga=+v);
@@ -329,6 +350,10 @@ $('minus').onclick=()=>{S[S.tab].l--;S[S.tab].pr='';go(true)};$('plus').onclick=
 $('lvl').oninput=e=>{S[S.tab].l=parseInt(e.target.value)||1;go()};$('lvl').onchange=()=>go(true);
 for(const k of['pr','have','disc','bon'])$(k).oninput=e=>{S[S.tab][k]=e.target.value;go()};
 for(const k of['have'])$(k).onchange=e=>{const n=num(e.target.value);S[S.tab][k]=n?nf(n):'';go(true)};
+$('mine').onclick=()=>go2('rechner');
+$('share').onclick=async()=>{const url=SITE+'#rechner/'+shareId(),b=$('share');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'NoxForge',text:`Meine Rechnung: ${$('oT').textContent}`,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);b.textContent='Link kopiert'}catch{const l=$('link');l.hidden=false;l.value=url;l.focus();l.select();b.textContent='Link zum Kopieren'}};
 $('reset').onclick=()=>{S[S.tab]=fresh(S.tab);go(true)};
 STAT.forEach(([k])=>$('s-'+k).oninput=e=>{S.st[k]=e.target.value;go()});
 CHK.forEach(([k])=>$('c-'+k).onchange=e=>{S.ck[k]=e.target.checked;go()});
@@ -343,6 +368,7 @@ const VIEWS={
 };
 // ---- Changelog. Neue Version: oben einen Eintrag einfügen, die Versionsnummer auf der Seite kommt vom ersten. [Version, Datum, Titel, Punkte] ----
 const LOG=[
+ ['0.8','31. Dezember 2026','Rechnung teilen',['Neu: Mit „Meine Rechnung teilen“ schickst du deine Rechnung als Link an Freunde. Eigene Werte werden beim Öffnen nicht überschrieben.','Neu: Der Rechner zeigt, wie viel du mit der nächsten Tech-Stufe sparst.','Neu: Vorschaubild, wenn du NoxForge in Discord postest.']],
  ['0.7','31. Dezember 2026','Wann bist du wieder gleich stark?',['Neu: Der Rechner markiert die Stufe, ab der du nach einer Ascension etwa wieder so stark bist wie vorher.','Die Stufen aus dem Guide gelten auch für Ascension 2 und 3, das ist mit den Spieldaten abgeglichen.']],
  ['0.6','31. Dezember 2026','Nox im Browser-Tab',['Neu: Das Nox-Schild steht jetzt als Symbol im Browser-Tab.']],
  ['0.5','31. Dezember 2026','Stabiler',['Beschädigte gespeicherte Daten und falsche Links bringen die Seite nicht mehr durcheinander.']],
@@ -438,7 +464,7 @@ function home(){
   $('hs').innerHTML=L.map(x=>`<a href="#rechner" data-go="rechner" data-tab="${x.k}"${x.ready?' class="go"':''}>${ic(x.k)}<b>${x.n}</b><span>${x.empty?'Eintragen':x.done?'Ziel erreicht':x.ready?'Bereit':x.full?'Erst Tech bis T3':nf(x.miss)+' fehlen'}</span></a>`).join('');
 }
 function show(v){
-  let[k,id]=String(v).split('/');if(!Object.hasOwn(VIEWS,k))k='start';if(k==='start')home();const g=k==='guides'&&GUIDES.find(x=>x.id===id);
+  let[k,id]=String(v).split('/');if(!Object.hasOwn(VIEWS,k))k='start';if(loaded){if(k==='rechner'&&openShared(id)){$('shared').hidden=false;draw(true)}else leave()}if(k==='start')home();const g=k==='guides'&&GUIDES.find(x=>x.id===id);
   for(const x in VIEWS)$('v-'+x).hidden=x!==k;
   $('nav').querySelectorAll('a').forEach(a=>a.dataset.go===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('hT').textContent=g?g.titel:VIEWS[k][1];$('hP').textContent=g?g.kurz:VIEWS[k][2];document.title=k==='start'?'NoxForge':(g?g.titel:VIEWS[k][1])+' · NoxForge';document.body.dataset.view=k;
@@ -449,15 +475,15 @@ function go2(v){show(v);try{history.pushState(null,'','#'+v)}catch{}scrollTo(0,0
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-go],[data-part]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();
   if(a.dataset.part){const s=$('part-'+a.dataset.part);s.scrollIntoView({behavior:still.matches?'auto':'smooth'});s.focus({preventScroll:true});return}
-  if(a.dataset.tab){S.tab=a.dataset.tab;go(true)}
+  if(a.dataset.tab){leave();S.tab=a.dataset.tab;go(true)}
   go2(a.dataset.go);
 });
 addEventListener('popstate',()=>show(location.hash.slice(1)));
 $('mini').onclick=()=>$('out').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'});
 new IntersectionObserver(([e])=>$('mini').classList.toggle('on',!e.isIntersecting)).observe($('out'));
 show(location.hash.slice(1));
-const start=d=>{try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}merge(d);clean();STAT.forEach(([k])=>$('s-'+k).value=S.st[k]??'');CHK.forEach(([k])=>$('c-'+k).checked=!!S.ck[k]);draw(true)};
-const hot=window.claude?.hot;hot?.snapshot(()=>S);
+const start=d=>{try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}merge(d);clean();STAT.forEach(([k])=>$('s-'+k).value=S.st[k]??'');CHK.forEach(([k])=>$('c-'+k).checked=!!S.ck[k]);draw(true);loaded=true;show(location.hash.slice(1))};
+const hot=window.claude?.hot;hot?.snapshot(()=>own||S);
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
