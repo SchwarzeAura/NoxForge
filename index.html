@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fls0NiJ1U6a5LYoZ72YEx7i/ItV8jAVnY3Pts8HpWvs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BKKayu1kE7VGMyphx8hHLCZIxknR5h4pQKhC/Sm0eqg='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Rechner und Guides für Forge Master. Kostenlos, auf Deutsch, ohne Login.">
 <link rel="apple-touch-icon" href="bilder/app-icon.png">
@@ -62,6 +62,7 @@ input::placeholder{color:#6B5F96;opacity:1}
 #rar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #rar button{min-height:56px;padding:6px;border:1px solid var(--line);border-radius:var(--r);background:var(--field);font-weight:600;transition:background .18s}#rar button:hover{background:#E2D8FF}#rar small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 #rar button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}#rar [aria-pressed=true] small{color:#fff}
+#rar .same{border:2px solid #E3A917}#rar em{display:block;width:fit-content;margin:4px auto 2px;padding:1px 10px;border-radius:99px;background:var(--moon);color:var(--ink);font-style:normal;font-size:14px;font-weight:600}#rarH:not(:empty){margin-top:10px}
 #reset{width:100%;min-height:46px;background:none;border:1px solid var(--line);border-radius:var(--r);font-weight:600;color:var(--acc2)}#reset:hover{background:var(--tint)}
 #out{background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 16px;align-items:center}
 #oT{color:var(--lila)}#oN{font-size:52px;font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:4px 0;overflow-wrap:anywhere}#oU{font-weight:600}#oU .ic{width:30px;height:30px;vertical-align:-9px}
@@ -130,7 +131,7 @@ footer{background:#2C1470;color:var(--lila);font-size:14px;display:grid;gap:10px
       <div class="step"><button type="button" id="minus" aria-label="Level runter">−</button><input id="lvl" inputmode="numeric" autocomplete="off"><button type="button" id="plus" aria-label="Level rauf">+</button></div><small id="lvlH"></small></div>
     <div class="f" id="prF"><label class="l" for="pr" id="prL"></label><input id="pr" inputmode="numeric" autocomplete="off" placeholder="0"><small id="prH"></small></div>
     <fieldset><legend>Ziel-Ascension</legend><div class="seg" id="goal"></div></fieldset>
-    <fieldset><legend id="rarL"></legend><div id="rar"></div></fieldset>
+    <fieldset><legend id="rarL"></legend><div id="rar"></div><p class="cap" id="rarH"></p></fieldset>
     <div class="f"><label class="l" for="gl">Ziel-Level</label>
       <div class="step"><button type="button" id="gminus" aria-label="Ziel-Level runter">−</button><input id="gl" inputmode="numeric" autocomplete="off"><button type="button" id="gplus" aria-label="Ziel-Level rauf">+</button></div><small id="glH"></small>
       <div class="seg" id="quick" style="margin-top:8px"><button type="button" data-v="next">Nächste Ascension</button><button type="button" data-v="max">Max-Level</button></div></div>
@@ -186,7 +187,7 @@ const TIP={
  pets:['mittel',['Deine Haustiere gehen verloren, die Eierschalen behältst du.','Mit Legendär bist du etwa wieder so stark wie vorher mit Mythisch.','Hatten deine mythischen Haustiere schlechte Werte, reicht erst mal Episch. Das ist etwa so stark wie vorher Ultimativ und viel billiger.','Für Episch lohnt es sich früh, wenn du nach einer Ascension schon ultimative Fähigkeiten, legendäre Reittiere oder Quanten-Ausrüstung hast.']],
  mounts:['niedrig',['Deine Reittiere gehen verloren, die Clock Winders behältst du.','Schon mit Episch bist du etwa wieder so stark wie vorher mit Mythisch.','Mach diese Säule zuletzt und erst, wenn Rabatt und Extra-Drop mindestens T3 sind. Ideal ist T4.','Beschwöre im 50er-Paket, sonst kosten Rundungen etwas mehr.']]
 };
-// Level, ab dem man laut Guide wieder so stark ist wie vor Ascension 1
+// Level, ab dem man laut Guide wieder so stark ist wie vorher. Gilt fuer jede Ascension: laut Spieldaten bringt jede den Faktor 50
 const BACK={forge:22,skills:24,pets:37,mounts:31};
 const chance=(p,l,i)=>{const c=p.ch[l-1];return c[i-c[0]+1]&&i>=c[0]?c[i-c[0]+1]:0};
 const goals=(k,max)=>{const p=P[k],g=GOAL[k];return p.tiers.map((t,i)=>{if(i<g.from)return;let l=g.fix?.[i]||1;while(l<=max&&chance(p,l,i)<g.min)l++;return l<=max?[t,l,chance(p,l,i)]:0}).filter(Boolean)};
@@ -279,9 +280,11 @@ function draw(fields){
   if(fields){$('lvl').value=s.l;$('gl').value=s.gl;for(const k of['pr','have','disc','bon'])$(k).value=s[k]}
   const di=pct(s.disc,p.disc),bo=pct(s.bon,p.bon),pr=f||s.l>=top(s)?0:Math.min(num(s.pr),stepN-1),r=plan(p,s.a,s.l,pr,s.ga,s.gl,di,bo),have=num(s.have),miss=Math.max(0,r.cost-have),q=r.cost?Math.min(1,have/r.cost):1;
   $('rarL').textContent=`Ziel nach ${f?'Zeitalter':'Seltenheit'}`;
-  $('rar').innerHTML=goals(S.tab,top(s,s.ga)).map(([t,l,c])=>`<button type="button" data-v="${l}" aria-pressed="${s.gl===l}">${t}<small>Lv. ${l}, ${c.toLocaleString('de-DE',{maximumFractionDigits:1})} %</small></button>`).join('');
+  const gs=goals(S.tab,top(s,s.ga)),same=s.ga?gs.find(x=>x[1]===BACK[S.tab]):0;
+  $('rarH').textContent=same?`Ab ${same[0]} bist du etwa wieder so stark wie vor der Ascension mit ${f?'Göttlich':'Mythisch'}. Darunter bist du erst mal schwächer.`:'';
+  $('rar').innerHTML=gs.map(([t,l,c])=>`<button type="button" data-v="${l}" aria-pressed="${s.gl===l}"${same&&same[1]===l?' class="same"':''}>${t}${same&&same[1]===l?'<em>Gleich stark</em>':''}<small>Lv. ${l}, ${c.toLocaleString('de-DE',{maximumFractionDigits:1})} %</small></button>`).join('');
   for(const[k,v,n]of[['disc',di,5],['bon',bo,10]])$(k+'T').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v*n===v));
-  $('tiT').textContent=`${p.n}: Tipps aus dem Guide`;$('tiP').textContent=`Priorität: ${TIP[S.tab][0]}. Die Vergleiche gelten für Ascension 1.`;$('tiL').innerHTML=TIP[S.tab][1].map(t=>`<li>${t}</li>`).join('');
+  $('tiT').textContent=`${p.n}: Tipps aus dem Guide`;$('tiP').textContent=`Priorität: ${TIP[S.tab][0]}. Die Vergleiche gelten bei jeder Ascension, denn jede macht dich gleich viel stärker.`;$('tiL').innerHTML=TIP[S.tab][1].map(t=>`<li>${t}</li>`).join('');
   const back=s.ga===s.a&&s.gl<=s.l;
   $('oT').textContent=`${p.n} bis ${pos(s.ga,s.gl)}`;
   $('oN').textContent=back?'Schon erreicht':miss?nf(miss):'Reicht!';$('oU').innerHTML=back?'Wähle ein höheres Ziel.':ic(S.tab)+(miss?`${p.cur} fehlen dir`:`Du hast genug ${p.cur}.`);
@@ -340,6 +343,7 @@ const VIEWS={
 };
 // ---- Changelog. Neue Version: oben einen Eintrag einfügen, die Versionsnummer auf der Seite kommt vom ersten. [Version, Datum, Titel, Punkte] ----
 const LOG=[
+ ['0.7','31. Dezember 2026','Wann bist du wieder gleich stark?',['Neu: Der Rechner markiert die Stufe, ab der du nach einer Ascension etwa wieder so stark bist wie vorher.','Die Stufen aus dem Guide gelten auch für Ascension 2 und 3, das ist mit den Spieldaten abgeglichen.']],
  ['0.6','31. Dezember 2026','Nox im Browser-Tab',['Neu: Das Nox-Schild steht jetzt als Symbol im Browser-Tab.']],
  ['0.5','31. Dezember 2026','Stabiler',['Beschädigte gespeicherte Daten und falsche Links bringen die Seite nicht mehr durcheinander.']],
  ['0.4','31. Dezember 2026','Versionen und Feinschliff',['Neu: Versionsnummer und diese Übersicht.','Checkliste: Jeder Punkt wird jetzt erklärt, mit Hinweis, dass es Richtwerte sind.','Checkliste: Ziel für Doppelchance ist jetzt 30 bis 50 %.','Feen Guide: Icons neben den Kosten.']],
